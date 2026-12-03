@@ -1,0 +1,10 @@
+email,password,name,date_of_birth,kind
+Brad_Pitt@pitt.com,BradPitt,BradPitt,8/15/1974,MovieStar
+Bruce_Willis@bws.com,BruceWillis,BruceWillis,6/26/1963,MovieStar
+John_Travolta@jtv.com,JohnTravolta,JohnTravolta,4/25/1982,MovieStar
+Julia_Roberts_@rbt.com,JuliaRoberts,JuliaRoberts,9/4/1967,MovieStar
+Justin_Timberlake@tlk.com,JustinTimberlake,JustinTimberlake,8/10/1972,MovieStar
+Nicholas_Cage@ncg.com,NicholasCage,NicholasCage,4/1/1965,MovieStar
+Nicole_Kidman@kid.com,NicoleKidman,NicoleKidman,12/2/1969,MovieStar
+Sandra_Bullock@blk.com,SandraBullock,SandraBullock,8/12/1986,MovieStar
+Tom_Hanks@thk.com,TomHanks,TomHanks,2/20/1987,MovieStar

@@ -1,0 +1,69 @@
+-- Query 1
+SELECT hobby, COUNT(DISTINCT email) AS num_of_users
+FROM hobby
+GROUP BY hobby;
+
+-- Query 2
+SELECT name, address
+FROM user
+JOIN celebrity ON user.email = celebrity.email
+WHERE celebrity.kind != 'MovieStar';
+
+-- Query 3
+SELECT name, COUNT(advertisement.id) AS num_of_ads
+FROM vendor
+LEFT JOIN advertisement ON vendor.id = advertisement.vendorid
+GROUP BY vendor.id, vendor.name
+ORDER BY num_of_ads DESC;
+
+-- Query 4
+SELECT DISTINCT user.email, password, name, date_of_birth, kind
+FROM user
+JOIN celebrity ON user.email = celebrity.email
+JOIN follow ON user.email = follow.follower
+WHERE kind = 'MovieStar';
+
+-- Query 5
+SELECT name, user.email, COUNT(follow.follower) AS num_of_followers
+FROM user
+JOIN celebrity ON user.email = celebrity.email
+JOIN follow ON celebrity.email = follow.followee
+GROUP BY name, celebrity.email
+HAVING num_of_followers > 55
+ORDER BY num_of_followers DESC;
+
+-- Query 6
+SELECT userA.name, userB.name
+FROM follow
+JOIN user userA ON follow.follower = userA.email
+JOIN user userB ON follow.followee = userB.email
+WHERE NOT EXISTS(
+    SELECT 1
+    FROM blurt_analysis b1
+    JOIN blurt_analysis b2 ON b1.topicid = b2.topicid
+    WHERE b1.email = follow.follower AND b2.email = follow.followee
+);
+
+-- Query 7
+SELECT location, COUNT(*) AS amount_of_blurts
+FROM blurt
+WHERE location IS NOT NULL
+GROUP BY location
+HAVING amount_of_blurts > 40
+ORDER BY amount_of_blurts DESC;
+
+-- Query 8
+SELECT name, v_a.email, COUNT(follow.followee) AS total_following
+FROM vendor
+JOIN vendor_ambassador v_a ON vendor.id = v_a.vendorid
+LEFT JOIN follow on v_a.email = follow.follower
+GROUP BY vendor.id, name, v_a.email
+ORDER BY total_following DESC;
+
+-- Query 9
+SELECT vendor.id, name, v_a.email, COUNT(DISTINCT u_a.email) AS num_users_shown_ad
+FROM vendor
+LEFT JOIN vendor_ambassador v_a ON vendor.id = v_a.vendorid
+LEFT JOIN advertisement ON vendor.id = advertisement.vendorid
+LEFT JOIN user_ad u_a ON advertisement.id = u_a.adid
+GROUP BY vendor.id, name, v_a.email;
